@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Free Color Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    #box {
+      width: 240px;
+      height: 240px;
+      margin: 20px auto;
+      border-radius: 16px;
+      border: 2px solid #222;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎨 Free Color Generator</h1>
+<p>No signup. Free to use.</p>
+
+<div id="box"></div>
+<p id="label">Click a button</p>
+
+<button onclick="pick()">Random Color</button>
+<button onclick="palette()">Palette</button>
+<button onclick="gradient()">Gradient</button>
+<button onclick="copy()">Copy</button>
+
+<script>
+const colors = [
+ ["Passion","#C2185B"],["Lavender","#B39DDB"],["Jade","#2ECC71"],
+ ["Peacock","#008C8C"],["Ocean","#0277BD"],["Bronze","#CD7F32"],
+ ["Garnet","#7B1E1E"],["Rose","#F48FB1"],["Sunflower","#FBC02D"],
+ ["Viridian","#40826D"],["Indigo","#3F51B5"],["Teal","#009688"],
+ ["Burnt Umber","#6D4C41"],["Black","#000000"],["White","#FFFFFF"]
+];
+
+let current = "";
+
+function rand() {
+  return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function pick() {
+  const [n,h] = rand();
+  current = h;
+  box.style.background = h;
+  label.innerText = `${n} (${h})`;
+}
+
+function palette() {
+  const p = Array.from({length:5}, rand);
+  current = p.map(x=>x[1]).join(", ");
+  box.style.background = `linear-gradient(90deg, ${current})`;
+  label.innerText = "Palette: " + current;
+}
+
+function gradient() {
+  const a = rand(), b = rand();
+  current = `${a[1]} → ${b[1]}`;
+  box.style.background =
+    `linear-gradient(135deg, ${a[1]}, ${b[1]})`;
+  label.innerText = current;
+}
+
+function copy() {
+  navigator.clipboard.writeText(current);
+  alert("Copied!");
+}
+</script>
+
+<p style="margin-top:40px;">
+  Free to use for personal & commercial projects.
+</p>
+
+</body>
+</html>
